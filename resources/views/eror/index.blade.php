@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+ <head> 
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>404-Ardiansyah</title> 
+  <link rel="shortcut icon" href="{{ url('gambar/Ardiansyah.ico') }}">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
+  <style>
+  body{
+	font-family: 'Love Ya Like A Sister', cursive;
+}
+
+.wrap{
+	margin:0 auto;
+	width:100%;
+}
+.logo{
+	text-align:center;
+	margin-top:200px;
+}
+.logo img{
+	width:350px;
+}
+.logo p{
+	color:#272727;
+	font-size:40px;
+	margin-top:1px;
+}	
+.logo p span{
+	color:lightgreen;
+}	
+.sub a{
+	color:#fff;
+	background:#0000FF;
+	text-decoration:none;
+	padding:10px 20px;
+	font-size:13px;
+	font-family: arial, serif;
+	font-weight:bold;
+	
+	-border-radius:.5em;
+}	
+.footer{
+	color:black;
+	position:absolute;
+	right:10px;
+	bottom:10px;
+}	
+.footer a{
+	color:rgb(114, 173, 38);
+}	
+@media screen and (max-width: 1024px){
+	.logo img {
+		width: 330px;
+	}	
+	.logo {
+      margin-top: 120px;
+	}
+}
+@media screen and (max-width: 991px){
+	.logo p {
+		font-size: 37px;
+	}
+	.logo img {
+		width: 315px;
+	}
+}
+@media screen and (max-width: 900px){
+	.logo img {
+		width: 320px;
+	}
+}
+@media screen and (max-width: 800px){
+	.logo img {
+		width: 300px;
+	}
+	.logo p {
+		font-size: 35px;
+	}
+	.logo {
+		margin-top: 140px;
+	}
+}
+@media screen and (max-width: 768px){
+	.logo img {
+		width: 274px;
+	}
+}
+@media screen and (max-width: 736px){
+	.logo img {
+		width: 250px;
+	}
+	.logo {
+		margin-top: 160px;
+	}
+}
+@media screen and (max-width: 667px){
+	.logo {
+		margin-top: 150px;
+	}
+	.logo img {
+		width: 230px;
+	}
+}
+@media screen and (max-width: 640px){
+	.logo p {
+		font-size: 33px;
+	}
+}
+@media screen and (max-width: 600px){
+	.logo p {
+		font-size: 31px;
+	}
+	.sub a {
+     padding: 8px 17px;
+    	font-size: 12px;
+	}
+	.logo img {
+		width: 208px;
+	}
+}
+@media screen and (max-width: 568px){
+	.logo p {
+		font-size: 29px;
+	}
+	.logo {
+		margin-top: 185px;
+	}
+	.footer {
+      font-size: 15px;
+	}
+}
+@media screen and (max-width: 480px){}
+@media screen and (max-width: 414px){ 
+	.logo img {
+		width: 190px;
+	}
+	.footer {
+		font-size: 14px;
+		padding: 15px;
+		text-align: center;
+		line-height: 1.8;
+	}
+	.logo p {
+		font-size: 27px;
+	}
+}
+@media screen and (max-width: 384px){
+	.logo img {
+		width: 180px;
+	}
+}
+@media screen and (max-width: 375px){}
+@media screen and (max-width: 320px){
+	.logo p {
+		font-size: 25px;
+	}
+	.logo img {
+		width: 172px;
+	}
+}
+
+  </style>
+
+ </head> 
+ <body> 
+  <div class="wrap"> 
+   <div class="logo"> 
+  
+    <img src="{{ url('gambar/erorr.png') }}" /> <br>
+    <a>Sepertinya yang kamu cari tidak di temukan disitus Ardiansyah.com</a>
+    <div class="sub"> 
+     <p><a href="{{ url('/beranda') }}"> Kembali </a></p> 
+    </div> 
+   </div> 
+  </div> 
+  <div class="footer">
+ 
+  </div> 
+ </body>
+</html>

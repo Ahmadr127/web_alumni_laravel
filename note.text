@@ -1,0 +1,247 @@
+@extends('layouts/backend')
+@section('title', 'Edit Survey')
+
+@push('styles')
+    <style>
+        .card {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .btn {
+            border-radius: 4px;
+        }
+
+        .input-group-append .btn {
+            border-radius: 0 4px 4px 0;
+        }
+
+        .form-control {
+            border-radius: 4px;
+        }
+
+        .question-card {
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+        }
+    </style>
+@endpush
+
+@section('content-header')
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h4>Edit Survey</h4>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{{ url('/survey') }}">Home</a></li>
+                        <li class="breadcrumb-item active">Edit Survey</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <!-- Form Survey -->
+                    <div class="card">
+                        <div class="card-header bg-primary">
+                            <h3 class="card-title">Edit Survey</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="surveyForm">
+                                <div class="form-group">
+                                    <label>Judul Survey</label>
+                                    <input type="text" name="judul" class="form-control" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Deskripsi</label>
+                                    <textarea name="deskripsi" class="form-control" rows="3" required></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Status</label>
+                                    <select name="status" class="form-control">
+                                        <option value="draft">Draft</option>
+                                        <option value="aktif">Aktif</option>
+                                        <option value="selesai">Selesai</option>
+                                    </select>
+                                </div>
+
+                                <div class="card-footer px-0">
+                                    <a href="{{ url('/survey') }}" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i> Kembali
+                                    </a>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-save"></i> Simpan Perubahan
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Edit Pertanyaan - Sekarang full width -->
+                    <div class="card" x-data="questionManager()">
+                        <div class="card-header bg-info d-flex justify-content-between align-items-center">
+                            <h3 class="card-title">Edit Pertanyaan</h3>
+                            <button type="button" class="btn btn-success btn-sm" @click="addQuestion">
+                                <i class="fas fa-plus"></i> Tambah Pertanyaan
+                            </button>
+                        </div>
+
+                        <div class="card-body">
+                            <div id="daftarPertanyaan" class="row">
+                                <template x-for="(question, index) in questions" :key="index">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card question-card h-100">
+                                            <div class="card-header bg-light">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <h5 class="mb-0" x-text="'Pertanyaan #' + (index + 1)"></h5>
+                                                    <button type="button" class="btn btn-danger btn-sm"
+                                                        @click="removeQuestion(index)">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="form-group">
+                                                    <label>Teks Pertanyaan</label>
+                                                    <input type="text" class="form-control" x-model="question.text"
+                                                        placeholder="Masukkan pertanyaan" required>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label>Tipe Pertanyaan</label>
+                                                    <select class="form-control" x-model="question.type"
+                                                        @change="handleTypeChange($event, index)">
+                                                        <option value="isian">Isian</option>
+                                                        <option value="pilihan_ganda">Pilihan Ganda</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="pilihan-ganda-container"
+                                                    x-show="question.type === 'pilihan_ganda'">
+                                                    <div class="form-group">
+                                                        <label>Pilihan Jawaban</label>
+                                                        <div class="opsi-container">
+                                                            <template x-for="(option, optionIndex) in question.options"
+                                                                :key="optionIndex">
+                                                                <div class="input-group mb-2">
+                                                                    <input type="text" class="form-control"
+                                                                        x-model="question.options[optionIndex]"
+                                                                        :placeholder="'Opsi ' + (optionIndex + 1)" required>
+                                                                    <div class="input-group-append">
+                                                                        <button type="button" class="btn btn-danger"
+                                                                            @click="removeOption(index, optionIndex)"
+                                                                            :disabled="question.options.length <= 2">
+                                                                            <i class="fas fa-times"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </template>
+                                                        </div>
+                                                        <button type="button" class="btn btn-info btn-sm mt-2"
+                                                            @click="addOption(index)">
+                                                            <i class="fas fa-plus"></i> Tambah Pilihan
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection
+
+
+<!-- Tambahkan Alpine.js -->
+<script src="//unpkg.com/alpinejs" defer></script>
+<script>
+    function questionManager() {
+        return {
+            questions: [{
+                text: '',
+                type: 'isian',
+                options: []
+            }],
+
+            addQuestion() {
+                this.questions.push({
+                    text: '',
+                    type: 'isian',
+                    options: []
+                });
+            },
+
+            removeQuestion(index) {
+                if (confirm('Yakin ingin menghapus pertanyaan ini?')) {
+                    this.questions.splice(index, 1);
+                }
+            },
+
+            handleTypeChange(event, index) {
+                const type = event.target.value;
+                if (type === 'pilihan_ganda') {
+                    if (!this.questions[index].options.length) {
+                        this.questions[index].options = ['', '']; // Tambah 2 opsi default
+                    }
+                } else {
+                    this.questions[index].options = [];
+                }
+            },
+
+            addOption(questionIndex) {
+                this.questions[questionIndex].options.push('');
+            },
+
+            removeOption(questionIndex, optionIndex) {
+                const options = this.questions[questionIndex].options;
+                if (options.length > 2) {
+                    options.splice(optionIndex, 1);
+                } else {
+                    alert('Minimal harus ada 2 pilihan jawaban!');
+                }
+            }
+        }
+    }
+</script>
